@@ -2,16 +2,16 @@ The way how to make the develop branch(hoge) latest:
 We use ‘rebase’ command.  
 In the example below, I try to get the latest changes of master branch into hoge branch.  
 
-1. Make the local master branch latest
+1. Make the local develop branch latest
 ```
-$ git checkout master
-$ git pull origin master
+$ git checkout develop
+$ git pull origin develop
 ```
 
 2. Rebase
 ```
-$ git checkout hoge
-$ git rebase master
+$ git checkout feature_*
+$ git rebase develop
 ```
 ->if no conflicts happen, go to 4.
 
@@ -29,10 +29,12 @@ If you want to quit the rebase, type the command below
 ```
 $ git rebase --abort
 ```
-4. Push  
-Push the hoge branch 
+
+4. git checkout develop
+5. git merge --no-ff feature_*
+6. git push origin develop
+
+4-1. Push  
+Push the develop branch 
 
 5. Create a new pull request
-
-### Reference
-http://sota1235.com/blog/2015/03/19/git-rebase.html (Japanese)
